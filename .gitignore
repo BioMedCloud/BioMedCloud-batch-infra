@@ -1,0 +1,13 @@
+# ignore the transpiled files by "npm run build", but not the config .js files in the root directory
+**/*.js
+!/*.js
+*.d.ts
+node_modules
+package-lock.json
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+
+# Ignored because it contains account-specific information.
+cdk.context.json

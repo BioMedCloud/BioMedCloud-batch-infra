@@ -1,0 +1,14 @@
+{
+  "vpcId": "REPLACE_WITH_VPC_ID",
+  "subnetIds": ["REPLACE_WITH_SUBNET_ID_1", "REPLACE_WITH_SUBNET_ID_2"],
+  "jobRoleName": "SMLMEcsEc2ContainerJobRole",
+  "executionRoleName": "REPLACE_WITH_EXECUTION_ROLE_NAME_OR_null",
+  "containerSecretName": "REPLACE_WITH_SECRET_NAME_OR_null",
+  "rootVolumeGiB": 100,
+  "tiers": [
+    { "instanceType": "c7i.xlarge", "name": "C7iXlarge", "vcpus": 4, "memoryMiB": 7000, "gpus": 0, "maxvCpus": 256 },
+    { "instanceType": "g6.xlarge", "name": "G6Xlarge", "vcpus": 4, "memoryMiB": 15000, "gpus": 1, "maxvCpus": 128 },
+    { "instanceType": "g6.4xlarge", "name": "G64xlarge", "vcpus": 16, "memoryMiB": 60000, "gpus": 1, "maxvCpus": 128 }
+  ],
+  "algorithms": [{ "id": "two_d_gaussian", "image": "REPLACE_WITH_TWO_D_GAUSSIAN_IMAGE_URI" }]
+}
