@@ -1,11 +1,11 @@
 # Batch-Infra
 
-This is the code repo for the AWS Batch CDK of BioMedCloud, a cloud computing platform for biomedical image analysis. See [BioMedCloud](https://github.com/yumoye/BioMedCloud) for an overview of all components.
+This is the code repo for the AWS Batch CDK of BioMedCloud, a cloud computing platform for biomedical image analysis. See [BioMedCloud](https://github.com/BioMedCloud) for an overview of all components.
 
 It has two stacks:
 
 - `SMLMCloudBatchInfraStack`: the VPC, roles, default queue and default job definitions.
-- `BioMedCloudSizeTiersStack`: one compute environment, queue and set of job definitions for each instance type, used for size-aware selection by [`BioMedCloud-lambda-infra`](https://github.com/yumoye/BioMedCloud-lambda-infra). Fill in `config/size-tiers.json` first, then run `npx cdk deploy BioMedCloudSizeTiersStack`.
+- `BioMedCloudSizeTiersStack`: one compute environment, queue and set of job definitions for each instance type, used for size-aware selection by [`BioMedCloud-lambda-infra`](https://github.com/BioMedCloud/BioMedCloud-lambda-infra). Fill in `config/size-tiers.json` first, then run `npx cdk deploy BioMedCloudSizeTiersStack`.
 
 Always give the name of the stack when deploying. Run `npx cdk diff SMLMCloudBatchInfraStack` before deploying that stack, because it overwrites changes made in the AWS console.
 
@@ -26,7 +26,7 @@ No environment variables need to be set. The CDK CLI sets `CDK_DEFAULT_ACCOUNT` 
 
 The filled-in file contains information about your AWS account. Don't commit it to a public repository.
 
-`SMLMCloudBatchInfraStack` expects the images in the ECR repository `smlm-cloud-batch` (built from [`BioMedCloud-batch`](https://github.com/yumoye/BioMedCloud-batch)) and a secret named `container`.
+`SMLMCloudBatchInfraStack` expects the images in the ECR repository `smlm-cloud-batch` (built from [`BioMedCloud-batch`](https://github.com/BioMedCloud/BioMedCloud-batch)) and a secret named `container`.
 
 The `cdk.json` file tells the CDK Toolkit how to execute your app.
 
