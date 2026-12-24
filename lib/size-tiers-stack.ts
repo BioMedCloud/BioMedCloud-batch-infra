@@ -42,7 +42,7 @@ interface SizeTiersStackProps extends cdk.StackProps {
  * algorithm and instance type. The resources of `BatchInfraStack` are referred to by ID or name,
  * so deploying this stack never changes them.
  *
- * The names must match `config/resource-selection.json` in the `BioMedCloud-lambda-infra` repo.
+ * The names must match `config/resource-selection.json` in the `lambda-infra` repo.
  */
 export class SizeTiersStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props: SizeTiersStackProps) {
