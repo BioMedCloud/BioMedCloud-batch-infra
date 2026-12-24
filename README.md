@@ -1,13 +1,13 @@
-# Batch-Infra
+# BioMedCloud batch-infra
 
-This is the code repo for the AWS Batch CDK of BioMedCloud, a cloud computing platform for biomedical image analysis. See [BioMedCloud](https://github.com/BioMedCloud) for an overview of all components.
+AWS CDK app that deploys the AWS Batch resources of BioMedCloud, a cloud computing platform for biomedical image analysis. See [BioMedCloud](https://github.com/BioMedCloud) for an overview of all components.
 
 It has two stacks:
 
-- `SMLMCloudBatchInfraStack`: the VPC, roles, default queue and default job definitions.
-- `BioMedCloudSizeTiersStack`: one compute environment, queue and set of job definitions for each instance type, used for size-aware selection by [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra). Fill in `config/size-tiers.json` first, then run `npx cdk deploy BioMedCloudSizeTiersStack`.
-
-Always give the name of the stack when deploying. Run `npx cdk diff SMLMCloudBatchInfraStack` before deploying that stack, because it overwrites changes made in the AWS console.
+| Stack | Contents |
+| --- | --- |
+| `SMLMCloudBatchInfraStack` | The VPC, roles, default queue and default job definitions. |
+| `BioMedCloudSizeTiersStack` | One compute environment, queue and set of job definitions for each instance type, used for size-aware selection by [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra). |
 
 ## Configuration
 
@@ -28,75 +28,38 @@ The filled-in file contains information about your AWS account. Don't commit it 
 
 `SMLMCloudBatchInfraStack` expects the images in the ECR repository `smlm-cloud-batch` (built from [`batch`](https://github.com/BioMedCloud/batch)) and a secret named `container`.
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+## Setup
 
-## Useful commands
-
-- `npm run build` compile typescript to js
-- `npm run watch` watch for changes and compile
-- `npm run test` perform the jest unit tests
-- `npx cdk deploy` deploy this stack to your default AWS account/region
-- `npx cdk diff` compare deployed stack with current state
-- `npx cdk synth` emit the synthesized CloudFormation template
-
-## Installation
-
-Install dependencies:
+Requires nvm and the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
 
 ```shell
-# install and use the node version specified in `.nvmrc`
-nvm install
-
-# install TypeScript and AWS CDK CLI globally
+nvm install                         # install the Node version in .nvmrc
 npm install -g typescript aws-cdk
-
-# install packages
-npm i
+npm install
+aws configure                       # set the credentials and default region
+npx cdk bootstrap                   # once per AWS account and region
 ```
-
-Install AWS CLI according to [the user guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
-
-Configure it use the following command and follow the prompts:
-
-```shell
-aws configure
-```
-
-During this you will set the default region name.
-
-## Bootstrapping
-
-A prerequisite for deployment is bootstrapping.
-
-To bootstrap your environment, run:
-
-```shell
-npx cdk bootstrap
-```
-
-Bootstrapping only needs to be done once for an environment, that is,
-once per 12-digit AWS account and region combination.
 
 ## Deployment
 
-Remember to use the specified node version:
+Fill in `config/size-tiers.json` before deploying `BioMedCloudSizeTiersStack`.
 
 ```shell
 nvm use
-```
-
-Build the project and deploy the stack:
-
-```shell
-# run the tests
 npm test
-
-# show what would change
-npx cdk diff BioMedCloudSizeTiersStack
-
-# deploy the stack to AWS
-npx cdk deploy BioMedCloudSizeTiersStack
+npx cdk diff <stack>     # show what would change
+npx cdk deploy <stack>
 ```
+
+`<stack>` is `BioMedCloudSizeTiersStack` or `SMLMCloudBatchInfraStack`. Always run `cdk diff` before deploying `SMLMCloudBatchInfraStack`, because it overwrites changes made in the AWS console.
+
+## Other commands
+
+| Command | Description |
+| --- | --- |
+| `npm run build` | Compile TypeScript to JavaScript. |
+| `npm run watch` | Compile on every change. |
+| `npx cdk synth <stack>` | Print the CloudFormation template. |
 
 ## License
 
