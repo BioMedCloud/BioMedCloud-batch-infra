@@ -19,6 +19,7 @@ const algorithms: AlgorithmConfig[] = [
   { id: 'mock', imageTag: 'mock', memory: 10240, cpu: 7 },
   { id: 'two_d_gaussian', imageTag: 'two_d_gaussian', memory: 10240, cpu: 7 },
   { id: 'inspr_biplane', imageTag: 'inspr_biplane', memory: 30720, cpu: 7, gpu: 1 },
+  { id: 'resnet50', imageTag: 'resnet50', memory: 30720, cpu: 7, gpu: 1 },
 ];
 
 export class BatchInfraStack extends cdk.Stack {

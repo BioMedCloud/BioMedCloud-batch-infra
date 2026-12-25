@@ -10,5 +10,8 @@
     { "instanceType": "g6.xlarge", "name": "G6Xlarge", "vcpus": 4, "memoryMiB": 15000, "gpus": 1, "maxvCpus": 128 },
     { "instanceType": "g6.4xlarge", "name": "G64xlarge", "vcpus": 16, "memoryMiB": 60000, "gpus": 1, "maxvCpus": 128 }
   ],
-  "algorithms": [{ "id": "two_d_gaussian", "image": "REPLACE_WITH_TWO_D_GAUSSIAN_IMAGE_URI" }]
+  "algorithms": [
+    { "id": "two_d_gaussian", "image": "REPLACE_WITH_TWO_D_GAUSSIAN_IMAGE_URI" },
+    { "id": "resnet50", "image": "REPLACE_WITH_RESNET50_IMAGE_URI" }
+  ]
 }
