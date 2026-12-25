@@ -29,6 +29,12 @@ export class BatchInfraStack extends cdk.Stack {
     // Setting `natGateways` = 0 would cause Batch job to be stuck in "RUNNABLE" status without status reason.
     const batchVpc = new ec2.Vpc(this, 'SMLMBatchVpc');
 
+    // This version of CDK runs the helper function of the VPC on Node.js 18, which Lambda has deprecated.
+    const vpcHelper = this.node
+      .findChild('Custom::VpcRestrictDefaultSGCustomResourceProvider')
+      .node.findChild('Handler') as cdk.CfnResource;
+    vpcHelper.addPropertyOverride('Runtime', 'nodejs24.x');
+
     const executionRole = new iam.Role(this, 'SMLMEcsEc2ContainerExecutionRole', {
       roleName: 'SMLMEcsEc2ContainerExecutionRole',
       assumedBy: new iam.ServicePrincipal('ecs-tasks.amazonaws.com'), // Define which AWS service can assume this role.
