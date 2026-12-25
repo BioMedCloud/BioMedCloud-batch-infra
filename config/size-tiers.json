@@ -1,7 +1,7 @@
 {
   "vpcId": "REPLACE_WITH_VPC_ID",
   "subnetIds": ["REPLACE_WITH_SUBNET_ID_1", "REPLACE_WITH_SUBNET_ID_2"],
-  "jobRoleName": "SMLMEcsEc2ContainerJobRole",
+  "jobRoleName": "BioMedEcsEc2ContainerJobRole",
   "executionRoleName": "REPLACE_WITH_EXECUTION_ROLE_NAME_OR_null",
   "containerSecretName": "REPLACE_WITH_SECRET_NAME_OR_null",
   "rootVolumeGiB": 100,
