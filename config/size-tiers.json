@@ -12,6 +12,7 @@
   ],
   "algorithms": [
     { "id": "two_d_gaussian", "image": "REPLACE_WITH_TWO_D_GAUSSIAN_IMAGE_URI" },
-    { "id": "resnet50", "image": "REPLACE_WITH_RESNET50_IMAGE_URI" }
+    { "id": "resnet50", "image": "REPLACE_WITH_RESNET50_IMAGE_URI" },
+    { "id": "spleen_seg", "image": "REPLACE_WITH_SPLEEN_SEG_IMAGE_URI" }
   ]
 }
