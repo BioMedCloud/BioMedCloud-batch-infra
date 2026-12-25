@@ -30,10 +30,11 @@ export class BatchInfraStack extends cdk.Stack {
     const batchVpc = new ec2.Vpc(this, 'SMLMBatchVpc');
 
     // This version of CDK runs the helper function of the VPC on Node.js 18, which Lambda has deprecated.
+    // It exists only with the flag "@aws-cdk/aws-ec2:restrictDefaultSecurityGroup" in cdk.json.
     const vpcHelper = this.node
-      .findChild('Custom::VpcRestrictDefaultSGCustomResourceProvider')
-      .node.findChild('Handler') as cdk.CfnResource;
-    vpcHelper.addPropertyOverride('Runtime', 'nodejs24.x');
+      .tryFindChild('Custom::VpcRestrictDefaultSGCustomResourceProvider')
+      ?.node.findChild('Handler') as cdk.CfnResource | undefined;
+    vpcHelper?.addPropertyOverride('Runtime', 'nodejs24.x');
 
     const executionRole = new iam.Role(this, 'SMLMEcsEc2ContainerExecutionRole', {
       roleName: 'SMLMEcsEc2ContainerExecutionRole',
