@@ -8,7 +8,7 @@ import { snakeToPascalCase } from './utils';
 
 export interface SizeTiersConfig {
   vpcId: string;
-  /** Subnets with internet access through a NAT gateway, e.g. those of SMLMComputeEnvironment. */
+  /** Subnets with internet access through a NAT gateway, e.g. those of BioMedComputeEnvironment. */
   subnetIds: string[];
   jobRoleName: string;
   /** Null if the current job definition has no execution role. */

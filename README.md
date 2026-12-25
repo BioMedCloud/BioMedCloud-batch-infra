@@ -6,7 +6,7 @@ It has two stacks:
 
 | Stack | Contents |
 | --- | --- |
-| `SMLMCloudBatchInfraStack` | The VPC, roles, default queue and default job definitions. |
+| `BioMedCloudBatchInfraStack` | The VPC, roles, default queue and default job definitions. |
 | `BioMedCloudSizeTiersStack` | One compute environment, queue and set of job definitions for each instance type, used for size-aware selection by [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra). |
 
 ## Configuration
@@ -26,7 +26,7 @@ No environment variables need to be set. The CDK CLI sets `CDK_DEFAULT_ACCOUNT` 
 
 The filled-in file contains information about your AWS account. Don't commit it to a public repository.
 
-`SMLMCloudBatchInfraStack` expects the images in the ECR repository `smlm-cloud-batch` (built from [`batch`](https://github.com/BioMedCloud/batch)) and a secret named `container`.
+`BioMedCloudBatchInfraStack` expects the images in the ECR repository `smlm-cloud-batch` (built from [`batch`](https://github.com/BioMedCloud/batch)) and a secret named `container`.
 
 ## Setup
 
@@ -51,7 +51,7 @@ npx cdk diff <stack>     # show what would change
 npx cdk deploy <stack>
 ```
 
-`<stack>` is `BioMedCloudSizeTiersStack` or `SMLMCloudBatchInfraStack`. Always run `cdk diff` before deploying `SMLMCloudBatchInfraStack`, because it overwrites changes made in the AWS console.
+`<stack>` is `BioMedCloudSizeTiersStack` or `BioMedCloudBatchInfraStack`. Always run `cdk diff` before deploying `BioMedCloudBatchInfraStack`, because it overwrites changes made in the AWS console.
 
 ## Other commands
 

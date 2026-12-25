@@ -27,7 +27,7 @@ export class BatchInfraStack extends cdk.Stack {
     super(scope, id, props);
 
     // Setting `natGateways` = 0 would cause Batch job to be stuck in "RUNNABLE" status without status reason.
-    const batchVpc = new ec2.Vpc(this, 'SMLMBatchVpc');
+    const batchVpc = new ec2.Vpc(this, 'BioMedBatchVpc');
 
     // This version of CDK runs the helper function of the VPC on Node.js 18, which Lambda has deprecated.
     // It exists only with the flag "@aws-cdk/aws-ec2:restrictDefaultSecurityGroup" in cdk.json.
@@ -36,32 +36,32 @@ export class BatchInfraStack extends cdk.Stack {
       ?.node.findChild('Handler') as cdk.CfnResource | undefined;
     vpcHelper?.addPropertyOverride('Runtime', 'nodejs24.x');
 
-    const executionRole = new iam.Role(this, 'SMLMEcsEc2ContainerExecutionRole', {
-      roleName: 'SMLMEcsEc2ContainerExecutionRole',
+    const executionRole = new iam.Role(this, 'BioMedEcsEc2ContainerExecutionRole', {
+      roleName: 'BioMedEcsEc2ContainerExecutionRole',
       assumedBy: new iam.ServicePrincipal('ecs-tasks.amazonaws.com'), // Define which AWS service can assume this role.
-      description: 'Execution Role for SMLM ECS EC2 Container',
+      description: 'Execution Role for BioMed ECS EC2 Container',
       managedPolicies: [
         iam.ManagedPolicy.fromManagedPolicyArn(
           this,
-          'SMLMEcsEc2Container_AppRunnerServicePolicyForECRAccess',
+          'BioMedEcsEc2Container_AppRunnerServicePolicyForECRAccess',
           'arn:aws:iam::aws:policy/service-role/AWSAppRunnerServicePolicyForECRAccess',
         ),
         iam.ManagedPolicy.fromManagedPolicyArn(
           this,
-          'SMLMEcsEc2Container_CloudWatchFullAccess',
+          'BioMedEcsEc2Container_CloudWatchFullAccess',
           'arn:aws:iam::aws:policy/CloudWatchFullAccess',
         ),
       ],
     });
 
-    const jobRole = new iam.Role(this, 'SMLMEcsEc2ContainerJobRole', {
-      roleName: 'SMLMEcsEc2ContainerJobRole',
+    const jobRole = new iam.Role(this, 'BioMedEcsEc2ContainerJobRole', {
+      roleName: 'BioMedEcsEc2ContainerJobRole',
       assumedBy: new iam.ServicePrincipal('ecs-tasks.amazonaws.com'), // Define which AWS service can assume this role.
-      description: 'Job Role for SMLM ECS EC2 Container',
+      description: 'Job Role for BioMed ECS EC2 Container',
       managedPolicies: [
         iam.ManagedPolicy.fromManagedPolicyArn(
           this,
-          'SMLMEEcsEc2Container_S3FullAccess',
+          'BioMedEcsEc2Container_S3FullAccess',
           'arn:aws:iam::aws:policy/AmazonS3FullAccess',
         ), // Attach a managed policy
       ],
@@ -77,7 +77,7 @@ export class BatchInfraStack extends cdk.Stack {
       const algName = snakeToPascalCase(alg.id);
       const containerDefinition = new batch.EcsEc2ContainerDefinition(
         this,
-        `SMLM${algName}ContainerDefinition`,
+        `BioMed${algName}ContainerDefinition`,
         {
           image: ecs.ContainerImage.fromRegistry(
             `${this.account}.dkr.ecr.${this.region}.amazonaws.com/smlm-cloud-batch:${alg.imageTag}`,
@@ -98,17 +98,17 @@ export class BatchInfraStack extends cdk.Stack {
         },
       );
 
-      new batch.EcsJobDefinition(this, `SMLM${algName}JobDefinition`, {
-        jobDefinitionName: `SMLM${algName}JobDefinition`,
+      new batch.EcsJobDefinition(this, `BioMed${algName}JobDefinition`, {
+        jobDefinitionName: `BioMed${algName}JobDefinition`,
         container: containerDefinition,
       });
     }
 
     const computeEnvironment = new batch.ManagedEc2EcsComputeEnvironment(
       this,
-      'SMLMComputeEnvironment',
+      'BioMedComputeEnvironment',
       {
-        computeEnvironmentName: 'SMLMComputeEnvironment',
+        computeEnvironmentName: 'BioMedComputeEnvironment',
         vpc: batchVpc,
         // By default, `optimal` will be added to `instanceTypes`,
         // so the actual instance used may not be among the types specified here.
@@ -118,8 +118,8 @@ export class BatchInfraStack extends cdk.Stack {
       },
     );
 
-    new batch.JobQueue(this, 'SMLMJobQueue', {
-      jobQueueName: 'SMLMJobQueue',
+    new batch.JobQueue(this, 'BioMedJobQueue', {
+      jobQueueName: 'BioMedJobQueue',
       computeEnvironments: [
         {
           computeEnvironment: computeEnvironment,

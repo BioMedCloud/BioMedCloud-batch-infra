@@ -20,9 +20,9 @@ const synth = (overrides: Partial<SizeTiersConfig> = {}) =>
 
 test('default stack keeps the deployed names', () => {
   const template = Template.fromStack(new BatchInfra.BatchInfraStack(new cdk.App(), 'MyTestStack'));
-  template.hasResourceProperties('AWS::Batch::JobQueue', { JobQueueName: 'SMLMJobQueue' });
+  template.hasResourceProperties('AWS::Batch::JobQueue', { JobQueueName: 'BioMedJobQueue' });
   template.hasResourceProperties('AWS::Batch::JobDefinition', {
-    JobDefinitionName: 'SMLMTwoDGaussianJobDefinition',
+    JobDefinitionName: 'BioMedTwoDGaussianJobDefinition',
   });
 });
 

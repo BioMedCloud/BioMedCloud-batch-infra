@@ -6,7 +6,7 @@ import { SizeTiersStack, findPlaceholders } from '../lib/size-tiers-stack';
 import sizeTiersConfig from '../config/size-tiers.json';
 
 const app = new cdk.App();
-new BatchInfraStack(app, 'SMLMCloudBatchInfraStack', {
+new BatchInfraStack(app, 'BioMedCloudBatchInfraStack', {
   description: 'This stack includes the Batch infrastructure for BioMedCloud',
   /* If you don't specify 'env', this stack will be environment-agnostic.
    * Account/Region-dependent features and context lookups will not work,
